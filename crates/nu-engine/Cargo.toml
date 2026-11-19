@@ -17,6 +17,7 @@ harness = false
 workspace = true
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 nu-protocol.workspace = true
 nu-experimental.workspace = true
 nu-path.workspace = true

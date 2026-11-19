@@ -47,3 +47,5 @@ pub use self::netbsd::*;
 pub use self::unix::*;
 #[cfg(target_os = "windows")]
 pub use self::windows::*;
+
+use sweep as _;

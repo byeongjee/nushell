@@ -21,6 +21,7 @@ preserve_order = ["linked-hash-map", "linked-hash-map/serde_impl", "serde_json/p
 default = ["preserve_order"]
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 nu-utils.workspace = true
 nu-protocol = { workspace = true, optional = true }
 

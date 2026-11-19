@@ -18,6 +18,7 @@ bench = false
 workspace = true
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 nu-ansi-term.workspace = true
 
 [dev-dependencies]

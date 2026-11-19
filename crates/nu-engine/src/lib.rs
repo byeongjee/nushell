@@ -35,3 +35,5 @@ pub use eval_helpers::*;
 pub use eval_ir::eval_ir_block;
 pub use glob_from::glob_from;
 pub use scope::find_builtin_decl;
+
+use sweep as _;

@@ -49,3 +49,5 @@ pub use filesystem::users;
 
 mod fmt_handle;
 pub use fmt_handle::*;
+
+use sweep as _;

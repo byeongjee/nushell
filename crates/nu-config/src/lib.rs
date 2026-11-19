@@ -59,3 +59,5 @@ extern crate nu_test_support;
 
 #[cfg(test)]
 use nu_test_support::harness::main;
+
+use sweep as _;

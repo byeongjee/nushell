@@ -18,3 +18,5 @@ pub mod value;
 
 #[cfg(feature = "nu-protocol")]
 mod nu_value;
+
+use sweep as _;

@@ -69,3 +69,5 @@ pub fn derive_from_value(input: TokenStream) -> TokenStream {
     };
     TokenStream::from(output)
 }
+
+use sweep as _;

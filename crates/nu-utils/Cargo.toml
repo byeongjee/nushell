@@ -18,6 +18,7 @@ bench = false
 bench = false
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 byteyarn.workspace = true
 crossterm = { workspace = true, optional = true }
 derive_more = { workspace = true, features = ["debug"]}

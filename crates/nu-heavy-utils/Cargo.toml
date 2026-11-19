@@ -36,6 +36,7 @@ yaml = [
 ]
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 nu-protocol.workspace = true
 nu-utils.workspace = true
 

@@ -704,3 +704,5 @@ version = "1.0.0"
         assert_eq!(val, from_nuon(&result, None).unwrap());
     }
 }
+
+use sweep as _;

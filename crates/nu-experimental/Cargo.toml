@@ -9,5 +9,6 @@ rust-version.workspace = true
 version.workspace = true
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 itertools.workspace = true
 thiserror.workspace = true

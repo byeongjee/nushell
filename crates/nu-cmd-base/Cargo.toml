@@ -14,6 +14,7 @@ version.workspace = true
 workspace = true
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 nu-engine.workspace = true
 nu-parser.workspace = true
 nu-path.workspace = true

@@ -15,3 +15,5 @@ pub use table_theme::TableTheme;
 pub use types::{CollapsedTable, ExpandedTable, JustTable, TableOpts, TableOutput};
 pub use unstructured_table::UnstructuredTable;
 pub use util::*;
+
+use sweep as _;

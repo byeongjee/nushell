@@ -24,6 +24,7 @@ harness = false
 workspace = true
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 nu-derive-value.workspace = true
 nu-glob.workspace = true
 nu-path.workspace = true

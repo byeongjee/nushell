@@ -59,3 +59,5 @@
 
 mod pretty_hex;
 pub use pretty_hex::*;
+
+use sweep as _;

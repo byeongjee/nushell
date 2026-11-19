@@ -2,3 +2,5 @@
 pub mod grid;
 
 pub use grid::Grid;
+
+use sweep as _;

@@ -1641,3 +1641,5 @@ mod test {
         assert!(Pattern::new(pattern.to_str().unwrap()).is_ok());
     }
 }
+
+use sweep as _;

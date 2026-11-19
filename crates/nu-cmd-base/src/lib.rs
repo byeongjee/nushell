@@ -6,3 +6,5 @@ pub mod util;
 mod wrap_call;
 
 pub use wrap_call::*;
+
+use sweep as _;

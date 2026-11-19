@@ -16,6 +16,7 @@ harness = false
 plugin = []
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 nu-path = { workspace = true }
 
 derive_more = { workspace = true, features = ["display"] }

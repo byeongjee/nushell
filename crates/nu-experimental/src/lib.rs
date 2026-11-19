@@ -287,3 +287,5 @@ impl<M: options::ExperimentalOptionMarker> DynExperimentalOptionMarker for M {
         M::ISSUE
     }
 }
+
+use sweep as _;

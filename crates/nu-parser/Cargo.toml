@@ -16,6 +16,7 @@ bench = false
 workspace = true
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 nu-engine.workspace = true
 nu-path.workspace = true
 nu-plugin-engine = { workspace = true, optional = true }

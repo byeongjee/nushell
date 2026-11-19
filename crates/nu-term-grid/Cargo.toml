@@ -15,6 +15,7 @@ bench = false
 workspace = true
 
 [dependencies]
+sweep = { path = "../../../../sweep" }
 nu-utils.workspace = true
 
 unicode-width = { workspace = true }
