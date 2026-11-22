@@ -1,11 +1,12 @@
 //! Module containing the internal representation of user configuration
 
 use crate::config::reedline::{KeyIdentity, name_of};
-use crate::{self as nu_protocol, Filesize};
+use crate::Filesize;
 use crate::{ConfigWarning, FromValue};
 use helper::*;
 use prelude::*;
 use std::collections::{BTreeSet, HashMap};
+use sweep::Reinit;
 
 pub use ansi_coloring::UseAnsiColoring;
 pub use clip::ClipConfig;
@@ -51,7 +52,8 @@ mod rm;
 mod shell_integration;
 mod table;
 
-#[derive(Clone, Debug, IntoValue, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, Reinit)]
+#[reinit(swept = (), sweep = drop, reinitialize = Config::reload)]
 pub struct Config {
     pub filesize: FilesizeConfig,
     pub table: TableConfig,
@@ -103,6 +105,59 @@ pub struct Config {
     pub plugins: HashMap<String, Value>,
     /// Configuration for plugin garbage collection.
     pub plugin_gc: PluginGcConfigs,
+}
+
+impl IntoValue for Config {
+    fn into_value(self, span: Span) -> Value {
+        Value::record(
+            record! {
+            "filesize" => self.filesize.clone().into_value(span),
+            "table" => self.table.clone().into_value(span),
+            "ls" => self.ls.clone().into_value(span),
+            "clip" => self.clip.clone().into_value(span),
+            "color_config" => self.color_config.clone().into_value(span),
+            "footer_mode" => self.footer_mode.clone().into_value(span),
+            "float_precision" => self.float_precision.clone().into_value(span),
+            "recursion_limit" => self.recursion_limit.clone().into_value(span),
+            "use_ansi_coloring" => self.use_ansi_coloring.clone().into_value(span),
+            "completions" => self.completions.clone().into_value(span),
+            "edit_mode" => self.edit_mode.clone().into_value(span),
+            "show_hints" => self.show_hints.clone().into_value(span),
+            "hinter" => self.hinter.clone().into_value(span),
+            "history" => self.history.clone().into_value(span),
+            "keybindings" => self.keybindings.clone().into_value(span),
+            "abbreviations" => self.abbreviations.clone().into_value(span),
+            "menus" => self.menus.clone().into_value(span),
+            "hooks" => self.hooks.clone().into_value(span),
+            "rm" => self.rm.clone().into_value(span),
+            "shell_integration" => self.shell_integration.clone().into_value(span),
+            "buffer_editor" => self.buffer_editor.clone().into_value(span),
+            "show_banner" => self.show_banner.clone().into_value(span),
+            "bracketed_paste" => self.bracketed_paste.clone().into_value(span),
+            "render_right_prompt_on_last_line" => self.render_right_prompt_on_last_line.clone().into_value(span),
+            "explore" => self.explore.clone().into_value(span),
+            "cursor_shape" => self.cursor_shape.clone().into_value(span),
+            "datetime_format" => self.datetime_format.clone().into_value(span),
+            "error_style" => self.error_style.clone().into_value(span),
+            "error_lines" => self.error_lines.clone().into_value(span),
+            "display_errors" => self.display_errors.clone().into_value(span),
+            "use_kitty_protocol" => self.use_kitty_protocol.clone().into_value(span),
+            "highlight_resolved_externals" => self.highlight_resolved_externals.clone().into_value(span),
+            "auto_cd_implicit" => self.auto_cd_implicit.clone().into_value(span),
+            "duration_max_unit" => self.duration_max_unit.clone().into_value(span),
+            "max_last_result_size" => self.max_last_result_size.clone().into_value(span),
+            "plugins" => self.plugins.clone().into_value(span),
+            "plugin_gc" => self.plugin_gc.clone().into_value(span),
+            },
+            span,
+        )
+    }
+}
+
+impl Config {
+    fn reload(_: ()) -> Self {
+        Self::default()
+    }
 }
 
 impl Default for Config {

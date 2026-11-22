@@ -219,6 +219,7 @@ pub fn evaluate_repl(
     // Cache survives the completer being rebuilt each prompt.
     let completion_cache = NarrowingCache::default();
     loop {
+        sweep::sweep_and_reinitialize();
         // clone these values so that they can be moved by AssertUnwindSafe
         // If there is a panic within this iteration the last engine_state and stack
         // will be used
