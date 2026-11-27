@@ -330,7 +330,7 @@ fn get_line_editor(engine_state: &mut EngineState, use_color: bool) -> Result<Re
     store_history_id_in_engine(engine_state, &line_editor);
     perf!("setup reedline", start_time, use_color);
 
-    if let Some(history) = engine_state.history_config() {
+    if let Some(history) = sweep::release(|| engine_state.history_config()) {
         start_time = Instant::now();
 
         line_editor = setup_history(engine_state, line_editor, history)?;
@@ -812,7 +812,7 @@ fn loop_iteration(ctx: LoopContext) -> (bool, Stack, Reedline) {
             });
         }
         Ok(Signal::HostCommand(command)) => {
-            *is_hostcommand = true;
+            sweep::release(|| *is_hostcommand = true);
             line_editor = run_command(RunContext {
                 engine_state,
                 stack: &mut stack,
