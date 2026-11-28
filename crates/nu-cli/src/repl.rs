@@ -133,7 +133,7 @@ pub fn evaluate_repl(
 
     unique_stack.set_last_exit_code(0, Span::unknown());
 
-    let mut line_editor = get_line_editor(engine_state, use_color)?;
+    let mut line_editor = sweep::ignore_failure(get_line_editor(engine_state, use_color));
     let temp_file = temp_dir().join(format!("{}.nu", uuid::Uuid::new_v4()));
 
     if let Some(s) = prerun_command {
@@ -170,7 +170,7 @@ pub fn evaluate_repl(
         // https://code.visualstudio.com/docs/terminal/shell-integration#_vs-code-custom-sequences-osc-633-st
         let cmd_text = line_editor.current_buffer_contents().to_string();
 
-        let replaced_cmd_text = escape_special_vscode_bytes(&cmd_text)?;
+        let replaced_cmd_text = sweep::ignore_failure(escape_special_vscode_bytes(&cmd_text));
 
         run_shell_integration_osc633(
             engine_state,
@@ -271,12 +271,13 @@ pub fn evaluate_repl(
                 previous_engine_state = es;
                 line_editor = le;
                 if !continue_loop {
+                    sweep::never_taken();
                     break;
                 }
             }
             Err(_) => {
                 // line_editor is lost in the error case so reconstruct a new one
-                line_editor = get_line_editor(engine_state, use_color)?;
+                line_editor = sweep::ignore_failure(get_line_editor(engine_state, use_color));
             }
         }
     }
