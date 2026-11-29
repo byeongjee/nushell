@@ -446,6 +446,7 @@ impl EngineState {
         if let Some(config) = stack.config.take() {
             // If config was updated in the stack, replace it.
             self.config = config;
+            sweep::sweep_and_reinitialize();
 
             // Make plugin GC config changes take effect immediately.
             #[cfg(feature = "plugin")]
@@ -891,6 +892,7 @@ impl EngineState {
         }
 
         self.config = conf;
+        sweep::sweep_and_reinitialize();
     }
 
     /// Fetch the configuration for a plugin
